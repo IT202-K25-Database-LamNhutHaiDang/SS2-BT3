@@ -1,0 +1,21 @@
+CREATE database Shop;
+
+USE Shop;
+
+DROP TABLE customers;
+DROP TABLE Orders;
+
+CREATE TABLE customers (
+	CUSTOMER_ID INT PRIMARY KEY,
+    FULL_NAME VARCHAR(100),
+    EMAIL VARCHAR(100) NOT NULL UNIQUE,
+    Age INT CHECK (Age >= 0 AND Age <= 120)
+);
+
+CREATE TABLE Orders (
+	Order_ID INT PRIMARY KEY,
+	Order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    Total_amount DECIMAL (18, 2) CHECK (Total_amount >= 0),
+    CUSTOMER_ID INT,
+    FOREIGN KEY (CUSTOMER_ID) REFERENCES customers(CUSTOMER_ID)
+);
